@@ -1,13 +1,17 @@
 #include <stdio.h>
 
 int main(void) {
-    int w = 0, h = 0;
-    scanf("%d", &w);
-    scanf("%d", &h);
-    // TODO: compute the area and the width-to-height ratio,
-    // then print them on two lines as the exercise describes.
-    printf("%lld\n", (long long)w * h);
-    printf("%.2f\n", (double)w / h);
+    int nums[5];
+    for (int i = 0; i < 5; i++) scanf("%d", &nums[i]);
+
+    int best = 0;   /* TODO: start from a real element of nums, not from 0 */
+
+    /* TODO: loop over the remaining elements; whenever one is bigger
+       than best, it becomes the new best */
+    for (int i = 0; i < 4; i++) {
+        if (nums[i] > best) best = nums[i];
+    }
+    printf("%d\n", best);
     return 0;
 }
 
