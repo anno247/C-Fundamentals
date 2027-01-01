@@ -6,7 +6,7 @@ int main(void) {
     scanf("%d", &h);
     // TODO: compute the area and the width-to-height ratio,
     // then print them on two lines as the exercise describes.
-    printf("%d\n", w * h);
+    printf("%lld\n", (long long)w * h);
     printf("%.2f\n", (double)w / h);
     return 0;
 }
