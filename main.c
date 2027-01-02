@@ -1,16 +1,17 @@
 #include <stdio.h>
+#include <string.h>
 
 int main(void) {
-    int nums[5];
-    for (int i = 0; i < 5; i++) scanf("%d", &nums[i]);
+    char buf[100] = "";
+    fgets(buf, sizeof buf, stdin);
 
-    int best = nums[0];   /* TODO: start from a real element of nums, not from 0 */
-
-    /* TODO: loop over the remaining elements; whenever one is bigger
-       than best, it becomes the new best */
-    for (int i = 0; i < 5; i++) {
-        if (nums[i] > best) best = nums[i];
-    }
-    printf("%d\n", best);
+    /* TODO: fgets kept the newline it stopped on, if there was one.
+       Remove it so strlen counts only the characters on the line. */
+    int i = 0;
+    while (buf[i] != '\n' && buf[i] != '\0' ) {
+    i++;
+  }
+    buf[i] = '\0';
+    printf("%d\n", (int)strlen(buf));
     return 0;
 }
