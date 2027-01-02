@@ -1,17 +1,22 @@
 #include <stdio.h>
-#include <string.h>
 
 int main(void) {
-    char buf[100] = "";
-    fgets(buf, sizeof buf, stdin);
+    int n;
+    scanf("%d", &n);
 
-    /* TODO: fgets kept the newline it stopped on, if there was one.
-       Remove it so strlen counts only the characters on the line. */
-    int i = 0;
-    while (buf[i] != '\n' && buf[i] != '\0' ) {
-    i++;
+    /* TODO: print exactly one line:
+         multiple of 3 and 5  -> FizzBuzz
+         multiple of 3 only   -> Fizz
+         multiple of 5 only   -> Buzz
+         anything else        -> the number itself */
+    if (n % 3 == 0 && n % 5 == 0) {
+    printf("%s", "FizzBuzz");
+  } else if (n % 3 == 0) {
+    printf("%s", "Fizz");
+  } else if (n % 5 == 0) {
+    printf("%s", "Buzz");
+  } else {
+    printf("%d", n);
   }
-    buf[i] = '\0';
-    printf("%d\n", (int)strlen(buf));
     return 0;
 }
